@@ -183,3 +183,29 @@ sanitize_solver_output <- function(x, lb, ub, is_integer) {
   # return solution
   x
 }
+
+#' Convert non-finite to zero
+#'
+#' Convert non-finite values to zero.
+#'
+#' @param x `numeric` vector with values.
+#'
+#' @return A `numeric` vector.
+#'
+#' @noRd
+convert_nonfinite_values_to_zeros <- function(x) {
+  assert(is.numeric(x), .internal = TRUE)
+  x[!is.finite(x)] <- 0
+  x
+}
+
+#' Is package being tested?
+#'
+#' Identify if the code is being executed as part of package development tests?
+#'
+#' @return A `logical` value.
+#'
+#' @noRd
+is_testing <- function() {
+  identical(Sys.getenv("TESTTHAT"), "true")
+}

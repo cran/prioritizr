@@ -244,27 +244,10 @@ methods::setGeneric("add_feature_contiguity_constraints",
       is_conservation_problem(x),
       is_inherits(
         data,
-        c("NULL", "dgCMatrix", "matrix", "Matrix", "list")
+        c("NULL", "dgCMatrix", "data.frame", "matrix", "Matrix", "list")
       )
     )
     standardGeneric("add_feature_contiguity_constraints")
-  }
-)
-
-#' @name add_feature_contiguity_constraints
-#' @usage \S4method{add_feature_contiguity_constraints}{ConservationProblem,ANY,data.frame}(x, zones, data)
-#' @rdname add_feature_contiguity_constraints
-methods::setMethod("add_feature_contiguity_constraints",
-  methods::signature("ConservationProblem", "ANY", "data.frame"),
-  function(x, zones, data) {
-    # assert valid arguments
-    assert(
-      is_conservation_problem(x),
-      is_inherits(zones, c("matrix", "Matrix", "list")),
-      is.data.frame(data)
-    )
-    # apply constraints
-    add_feature_contiguity_constraints(x, zones, data)
   }
 )
 
@@ -304,7 +287,7 @@ methods::setMethod("add_feature_contiguity_constraints",
           is.numeric(zones[[i]]),
           all_binary(zones[[i]]),
           all_finite(zones[[i]]),
-          isSymmetric(zones[[i]]),
+          is_symmetric_matrix(zones[[i]]),
           ncol(zones[[i]]) == number_of_zones(x),
           all(colMeans(zones[[i]]) <= diag(zones[[i]])),
           all(rowMeans(zones[[i]]) <= diag(zones[[i]]))
@@ -317,7 +300,7 @@ methods::setMethod("add_feature_contiguity_constraints",
         is_matrix_ish(zones),
         all_binary(zones),
         all_finite(zones),
-        isSymmetric(zones),
+        is_symmetric_matrix(zones),
         ncol(zones) == number_of_zones(x),
         all(colMeans(zones) <= diag(zones)),
         all(rowMeans(zones) <= diag(zones))
@@ -326,7 +309,7 @@ methods::setMethod("add_feature_contiguity_constraints",
       rownames(zones) <- colnames(zones)
     }
     # format data
-    if (is.list(data)) {
+    if (is.list(data) && !is.data.frame(data)) {
       for (i in seq_along(data)) {
         # assert that element is valid
         assert(
@@ -338,16 +321,17 @@ methods::setMethod("add_feature_contiguity_constraints",
         )
         # coerce data to dgCMatrix
         if (is.matrix(data[[i]]))
-          data[[i]] <- as_Matrix(data, "dgCMatrix")
+          data[[i]] <- as_Matrix(data[[i]], "dgCMatrix")
         if (is.data.frame(data[[i]]))
-          data[[i]] <- marxan_connectivity_data_to_matrix(x, data[[i]], TRUE)
+          data[[i]] <-
+            internal_marxan_connectivity_data_to_matrix(x, data[[i]], TRUE)
         # run checks
         assert(
           all_binary(data[[i]]),
           all_finite(data[[i]]),
           ncol(data[[i]]) == nrow(data[[i]]),
           number_of_total_units(x) == ncol(data[[i]]),
-          Matrix::isSymmetric(data[[i]])
+          is_symmetric_matrix(data[[i]])
         )
       }
     } else if (inherits(data, c("matrix", "dgCMatrix", "data.frame"))) {
@@ -355,14 +339,14 @@ methods::setMethod("add_feature_contiguity_constraints",
       if (is.matrix(data))
         data <- as_Matrix(data, "dgCMatrix")
       if (is.data.frame(data))
-        data <- marxan_connectivity_data_to_matrix(x, data[[i]], TRUE)
+        data <- internal_marxan_connectivity_data_to_matrix(x, data, TRUE)
       # run checks
       assert(
         all_binary(data),
         all_finite(data),
         ncol(data) == nrow(data),
         number_of_total_units(x) == ncol(data),
-        Matrix::isSymmetric(data)
+        is_symmetric_matrix(data)
       )
     } else if (is.null(data)) {
       # check that planning unit data is spatially explicit

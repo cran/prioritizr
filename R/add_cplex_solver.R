@@ -62,7 +62,7 @@ NULL
 #' IBM (2017) IBM ILOG CPLEX Optimization Studio CPLEX User's Manual.
 #' Version 12 Release 8. IBM ILOG CPLEX Division, Incline Village, NV.
 #'
-#' @examplesIf asNamespace("prioritizr")$do_run_example()
+#' @examplesIf asNamespace("prioritizr")$do_run_example("cplexAPI")
 #' # load data
 #' sim_pu_raster <- get_sim_pu_raster()
 #' sim_features <- get_sim_features()
@@ -164,7 +164,7 @@ add_cplex_solver <- function(x, gap = 0.1, time_limit = .Machine$integer.max,
           # solve problem
           rt <- system.time({
             x <- cplex(model, p)
-          })
+          }, gcFirst = !is_testing())
           # sanitize solver output
           if (is.numeric(x$x)) {
             x$x <- sanitize_solver_output(
@@ -316,12 +316,12 @@ cplex <- function(model, control) {
   if (all(model$vtype == "C")) {
     rt <- system.time({
       result <- cplexAPI::lpoptCPLEX(env, p)
-    })
+    }, gcFirst = !is_testing())
   } else {
     cplexAPI::copyColTypeCPLEX(env, p, model$vtype)
     rt <- system.time({
       result <- cplexAPI::mipoptCPLEX(env, p)
-    })
+    }, gcFirst = !is_testing())
   }
   # extract solution
   stat <- cplexAPI::getStatStrCPLEX(env, cplexAPI::getStatCPLEX(env, p))

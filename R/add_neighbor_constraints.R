@@ -86,7 +86,7 @@ NULL
 #' the same amount of connectivity is expected for planning units 3 and 2,
 #' unless connectivity data is also provided for planning units 3 and 2).
 #' If `x` has multiple zones, then the
-#' "zone1"` and `"zone2"` columns can optionally be provided to manually
+#' `"zone1"` and `"zone2"` columns can optionally be provided to manually
 #' specify that the neighborhood data pertain to specific zones. The
 #' `"zone1"` and `"zone2"` columns should contain the `character`
 #' names of the zones. Note that if the columns `"zone1"` and `"zone2"`
@@ -277,28 +277,10 @@ methods::setMethod("add_neighbor_constraints",
 methods::setMethod("add_neighbor_constraints",
   methods::signature("ConservationProblem", "ANY", "ANY", "ANY", "data.frame"),
   function(x, k, clamp, zones, data) {
-    # assert valid arguments
-    assert(
-      is.data.frame(data),
-      assertthat::has_name(data, "id1"),
-      assertthat::has_name(data, "id2"),
-      assertthat::has_name(data, "boundary")
-    )
-    if (
-      any(c("zone1", "zone2") %in% names(data))
-    ) {
-      assert(
-        assertthat::has_name(data, "zone1"),
-        assertthat::has_name(data, "zone2"),
-        msg = paste(
-          "{.arg data} must have {.col zone1} and {.col zone2} columns ",
-          "when specifying constraints for multiple zones."
-        )
-      )
-    }
     # add constraints
     add_neighbor_constraints(
-      x, k, clamp, zones, marxan_connectivity_data_to_matrix(x, data, TRUE)
+      x, k, clamp, zones,
+      internal_marxan_connectivity_data_to_matrix(x, data, TRUE)
     )
   }
 )
@@ -324,7 +306,6 @@ methods::setMethod("add_neighbor_constraints",
     assert(
       is_conservation_problem(x),
       inherits(data, "array"),
-      is.null(zones),
       is.numeric(k),
       is_integer(k),
       all_finite(k),
@@ -340,6 +321,13 @@ methods::setMethod("add_neighbor_constraints",
       dim(data)[4] == x$number_of_zones(),
       all_finite(data),
       all_binary(data)
+    )
+    assert(
+      is.null(zones),
+      msg = paste(
+        "{.arg zones} must be {.code NULL} when {.arg data} is an",
+        "{.cls array}."
+      )
     )
     # add constraints
     internal_add_neighbor_constraints(x, k, clamp, zones, data)
@@ -362,7 +350,7 @@ internal_add_neighbor_constraints <- function(x, k, clamp, zones, data) {
       is.numeric(zones),
       all_binary(zones),
       all_finite(zones),
-      isSymmetric(zones),
+      is_symmetric_matrix(zones),
       ncol(zones) == number_of_zones(x),
       call = fn_caller_env()
     )

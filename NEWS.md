@@ -1,4 +1,120 @@
+# prioritizr 9.0.2
+
+## Notice
+
+- CRAN release.
+
+## Minor improvements and bug fixes
+
+- Update `presolve_check()` to report cases where problems have non-integer 
+  values for lower and upper binary decisions (#423). Thanks to Martin Jung 
+  (\@Martin-Jung) for suggestion.
+- Update internal `fn_caller_env()` and `fn_current_env()` to ensure that 
+  error messages thrown from S4 methods are compatible with R-devel.
+
+## Documentation updates
+
+- Fix typo in `approaches` documentation (#422). Thanks to Christos Adam 
+  (\@cadam00) for code contribution.
+- Update _Publication record_ vignette.
+
+# prioritizr 9.0.1.3
+
+## Minor improvements and bug fixes
+
+- Fix bug in `add_feature_constraints()` function that resulted in an error when
+  `data` is specified as (i) a list of `matrix()` objects or (ii) a data frame.
+- Update `add_ref_point_approach()` function so that (i) the `best` and `worst`
+  parameters can have missing (`NA`) values when the `best` and `worst` values
+  are not known for some objectives.
+- Update `solve()` function so that it will output the `best` and `worst`
+  computed values when used with the `add_ref_point_approach()` function.
+- Update `add_asym_connectivity_penalties()`, `add_connectivity_penalties()`,
+  `add_contiguity_constraints()`,  `add_feature_contiguity_constraints()`,
+  `add_neighbor_constraints()`, `add_neighbor_penalties()`,
+  `add_separation_constraints()`, `add_xor_constraints()`,
+  `eval_asym_connectivity_summary()`, `eval_connectivity_summary()`, and
+  `marxan_connectivity_data_to_matrix()` functions to provide more informative
+  error messages for invalid `data` arguments.
+
+## Documentation updates
+
+- Fix URLs in _Gurobi installation guide_ vignette.
+- Update `add_cplex_solver()` example so that code outputs are shown on website.
+
+# prioritizr 9.0.1.2
+
+## Notice
+
+- Update package citation information to include Neubert et al. (2026) (#420).
+
+## New features
+
+- New `add_separation_constraints()` function to add constraints to ensure
+  that selected planning units must be spatially separated from each other
+  (#414). Thanks to Eleanor Stewart (\@eleanorstewart17) for feature
+  suggestion and massive thanks to Anvesha Churi (\@anveshachuri) for
+  contributing code and developing the underlying mathematical formulation.
+- New `add_xor_constraints()` function to add constraints to ensure that
+  solutions must not contain particular pairs of selected planning units.
+  Massive thanks to Anvesha Churi (\@anveshachuri) for contributing code and
+  developing the underlying mathematical formulation.
+
+## Major changes
+
+- Update `add_boundary_penalies()` to rename the `formulation` parameter
+  as the `method` parameter. This change was done to provide consistent
+  with standard naming conventions in R.
+
+## Documentation updates
+
+- Update _Publication record_ vignette.
+
+# prioritizr 9.0.1.1
+
+## Minor improvements and bug fixes
+
+- New `add_scip_solver()` function for the _SCIP_ optimization software
+  (#412).
+- New `add_separation_constraints()` function to add constraints so that
+  selected planning units are not neighbors with each other. When used with
+  multiple zones, these constraints can ensure that features are represented in
+  multiple, spatially separate protected areas (#414).
+- Fix bug in `spec_rule_targets()` function that yielded incorrect targets
+  when the order of the features in `data` does not match that of `features` in
+  `problem()` (#415). Thanks to Ramon the creator of \@wilmund for bug report.
+- Fix bugs in `spec_area_targets()`, `spec_duran_targets()`,
+  `spec_max_targets()`, `spec_min_targets()`, `spec_pop_size_targets()`,
+  and `spec_rule_targets()` functions that yielded incorrect targets or errors
+  when used with `add_group_targets()` (#416). Thanks to Ramon the creator of
+  \@wilmund for bug report.
+- Fix bugs in `spec_area_targets()`, `spec_duran_targets()`,
+  `spec_interp_absolute_targets()`, `spec_pop_size_targets()`,
+  `spec_rl_species_targets()`, and `spec_rule_targets()` that resulted in
+  errors when trying to generate prioritizations and one (or more) features had
+  zeros in all planning units (#417). Thanks to Ramon the creator of \@wilmund
+  for bug report.
+- Fix bug in internal `is_area_units` function that incorrectly detected
+  density-based units (e.g., `"km^-2"` or `"1/km^2"`) as area-based units
+  (#417). This bug meant that users could mistakenly supply invalid units
+  to parameters for target specification (e.g., `area_units` parameter of
+  the `spec_jung_targets()`) and subsequently obtain incorrect results. Instead,
+  these functions should have instead thrown an error regarding the invalid
+  units. Thanks to Ramon the creator of \@wilmund for bug report.
+
+## Documentation updates
+
+- Fix minor mistakes in documentation for `loglinear_interpolation()`,
+  `spec_polak_targets()`, `spec_rl_species_targets()`, `spec_sreekar_targets()`,
+  `spec_ward_targets()`, and `spec_watson_targets()` functions (#417). Note
+  that these mistake did not affect the correctnesss of the calculations for
+  these functions. Thanks to Ramon the creator of \@wilmund for bug report.
+
 # prioritizr 9.0.1
+
+## Notice
+
+- CRAN release.
 
 ## Major changes
 
@@ -37,7 +153,7 @@
 
 - Update _Publication record_ vignette (#407). Thanks to Wen Wen (\@wwen03) for
   the suggestion.
-- Update `add_gurobi_solver()` and _Gurobi_ installation guide (#404, #405). The
+- Update `add_gurobi_solver()` and _Gurobi installation guide_ (#404, #405). The
   documentation now refers users to the _Gurobi Gives Back_ programme.
   Additionally, the installation guide now provides links to walk-through
   video recordings and platform agnostic _R_ code for installing the _gurobi R_
@@ -170,8 +286,8 @@
   information about limitations.
 - Update README Usage section with package installation instructions (#396).
   Thanks to \@paolahre for the suggestion.
-- Update publication record (#402). Thanks to Flavia CB Trigo (\@FBCT) for
-  sharing her work.
+- Update _Publication record_ vignette (#402). Thanks to Flavia CB Trigo
+  (\@FBCT) for the suggestion.
 - Update documentation for various functions to improve readability.
 
 # prioritizr 8.1.0.3
@@ -1106,7 +1222,7 @@
 
 ## Notice
 
-- Release candidate for CRAN.
+- CRAN release.
 
 ## Minor improvements and bug fixes
 
@@ -1251,7 +1367,7 @@
 ## Documentation updates
 
 - Update _Publication record_ vignette.
-- Update URLs in publication record so that they pass CRAN checks.
+- Update URLs in _Publication record_ vignette so that they pass CRAN checks.
 
 # prioritizr 7.1.1.12
 
@@ -1356,7 +1472,7 @@
 
 ## Notice
 
-- Release candidate for CRAN.
+- CRAN release.
 
 # prioritizr 7.1.0.4
 
@@ -1459,7 +1575,7 @@ Update `add_cbc_solver()` function so that it can use a starting solution to red
 
 ## Notice
 
-- Release candidate for CRAN.
+- CRAN release.
 
 ## Documentation updates
 
@@ -1660,7 +1776,7 @@ Update `add_cbc_solver()` function so that it can use a starting solution to red
 
 ## Notice
 
-- Release candidate for CRAN.
+- CRAN release.
 
 # prioritizr 5.0.2.7
 
@@ -1735,7 +1851,7 @@ Update `add_cbc_solver()` function so that it can use a starting solution to red
 
 ## Notice
 
-- Release candidate for CRAN.
+- CRAN release.
 
 # prioritizr 5.0.1.7
 
@@ -1807,7 +1923,7 @@ Update `add_cbc_solver()` function so that it can use a starting solution to red
 
 ## Notice
 
-- Release candidate for CRAN.
+- CRAN release.
 
 # prioritizr 5.0.0.1
 
@@ -1854,8 +1970,8 @@ Update `add_cbc_solver()` function so that it can use a starting solution to red
 ## Documentation updates
 
 - Add Flower _et al._ (2020), Hanson _et al._ (2020), and
-  Visalli _et al._ (2020) to publication record (#131). Thanks to Jason Flower
-  (\@jflowernet) for report.
+  Visalli _et al._ (2020) to _Publication record_ vignette (#131). Thanks to
+  Jason Flower (\@jflowernet) for report.
 
 # prioritizr 4.1.5.2
 
@@ -1875,7 +1991,7 @@ Update `add_cbc_solver()` function so that it can use a starting solution to red
 
 ## Notice
 
-- Release candidate for CRAN.
+- CRAN release.
 
 # prioritizr 4.1.4.4
 
@@ -1911,7 +2027,7 @@ Update `add_cbc_solver()` function so that it can use a starting solution to red
 
 ## Notice
 
-- Release candidate for CRAN.
+- CRAN release.
 
 # prioritizr 4.1.3.3
 
@@ -1941,7 +2057,7 @@ Update `add_cbc_solver()` function so that it can use a starting solution to red
 
 ## Notice
 
-- Release candidate for CRAN.
+- CRAN release.
 
 # prioritizr 4.1.2.8
 
@@ -2092,7 +2208,7 @@ Update `add_cbc_solver()` function so that it can use a starting solution to red
 
 ## Notice
 
-- Release candidate for CRAN.
+- CRAN release.
 
 # prioritizr 4.1.0.1
 
@@ -2154,7 +2270,7 @@ Update `add_cbc_solver()` function so that it can use a starting solution to red
 
 ## Notice
 
-- Release candidate for CRAN.
+- CRAN release.
 
 # prioritizr 4.0.3.1
 
@@ -2166,7 +2282,7 @@ Update `add_cbc_solver()` function so that it can use a starting solution to red
 
 ## Notice
 
-- Release candidate for CRAN.
+- CRAN release.
 
 # prioritizr 4.0.2.16
 
@@ -2317,7 +2433,7 @@ Update `add_cbc_solver()` function so that it can use a starting solution to red
 
 ## Notice
 
-- Release candidate for CRAN.
+- CRAN release.
 
 # prioritizr 4.0.1.6
 
@@ -2400,7 +2516,7 @@ Update `add_cbc_solver()` function so that it can use a starting solution to red
 
 ## Notice
 
-- Release candidate for CRAN.
+- CRAN release.
 
 # prioritizr 4.0.0.12
 
@@ -2600,7 +2716,7 @@ Update `add_cbc_solver()` function so that it can use a starting solution to red
 
 ## Notice
 
-- Release candidate for CRAN.
+- CRAN release.
 
 # prioritizr 3.0.2.3
 
@@ -2626,7 +2742,7 @@ Update `add_cbc_solver()` function so that it can use a starting solution to red
 
 ## Notice
 
-- Release candidate for CRAN. Release postponed due issues on Travis CI.
+- CRAN release candidate postponed due issues on Travis CI.
 
 # prioritizr 3.0.1.1
 
@@ -2642,7 +2758,7 @@ Update `add_cbc_solver()` function so that it can use a starting solution to red
 
 ## Notice
 
-- Release candidate for CRAN.
+- CRAN release.
 
 # prioritizr 3.0.0.0
 
@@ -2673,7 +2789,7 @@ Update `add_cbc_solver()` function so that it can use a starting solution to red
 
 ## Notice
 
-- Release candidate for CRAN. Release postponed due to bug report.
+- CRAN release candidate postponed due to bug report.
 
 # prioritizr 2.0.3.1
 
@@ -2695,13 +2811,14 @@ Update `add_cbc_solver()` function so that it can use a starting solution to red
 
 ## Documentation updates
 
-- Added vignette to record publications that use _prioritizr_ (#35).
+- New _Publication record_ vignette to record publications that use
+  _prioritizr_ (#35).
 
 # prioritizr 2.0.2.8
 
 ## Minor improvements and bug fixes
 
-- Unit tests now compatible with development version of _testthat_ (#34).
+- Fix compatibility with developmental version of _testthat_ package (#34).
 
 # prioritizr 2.0.2.7
 

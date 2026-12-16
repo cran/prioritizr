@@ -46,7 +46,7 @@ NULL
 #'
 #' @encoding UTF-8
 #'
-#' @examplesIf asNamespace("prioritizr")$do_run_example()
+#' @examplesIf asNamespace("prioritizr")$do_run_example("lpsymphony")
 #' # load data
 #' sim_pu_raster <- get_sim_pu_raster()
 #' sim_features <- get_sim_features()
@@ -160,7 +160,7 @@ add_lpsymphony_solver <- function(x, gap = 0.1,
           # solve problem
           rt <- system.time({
             x <- do.call(lpsymphony::lpsymphony_solve_LP, append(model, p))
-          })
+          }, gcFirst = !is_testing())
           # manually return NULL to indicate error if no solution
           # nocov start
           if (

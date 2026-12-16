@@ -420,17 +420,17 @@ solve.MultiConservationProblem <- function(a, b, ...,
     all(opt$opt$lb() <= opt$opt$ub()),
     msg = c(
       paste(
-        "{.fun multi_problem} has {.fun problem} objects with conflicting",
+        "{.fn multi_problem} has {.fn problem} objects with conflicting",
         "locked constraints and/or cost data."
       ),
       "i" = paste(
-        "For example, this can be caused by one {.fun problem} having",
-        "{.fun add_locked_in_constraints} for a planning unit, and another",
-        "{.fun problem} having {.fun add_locked_out_constraints} for the same",
+        "For example, this can be caused by one {.fn problem} having",
+        "{.fn add_locked_in_constraints} for a planning unit, and another",
+        "{.fn problem} having {.fn add_locked_out_constraints} for the same",
         "planning unit.",
-        "Additionally, this can also be caused by one {.fun problem}",
-        "having {.fun add_manual_locked_constraints} to lock in a planning",
-        "unit to a particular zone, and another {.fun problem} having",
+        "Additionally, this can also be caused by one {.fn problem}",
+        "having {.fn add_manual_locked_constraints} to lock in a planning",
+        "unit to a particular zone, and another {.fn problem} having",
         "a missing ({.val {NA}}) cost value for allocating that planning",
         "unit to that same zone."
       )
@@ -442,6 +442,7 @@ solve.MultiConservationProblem <- function(a, b, ...,
   }
   a$approach$calculate(opt, a)
   sol <- a$approach$run(opt, a$solver)
+  sol_attr <- attributes(sol)
   # check that solution is valid
   assert(is_valid_raw_solution(sol, time_limit = a$solver$data$time_limit))
   # if needed, remove duplicate solutions
@@ -466,8 +467,8 @@ solve.MultiConservationProblem <- function(a, b, ...,
       )
     )
   }
-  # return formatted solution(s)
-  solve_solution_format(
+  # generate formatted solution(s)
+  out <- solve_solution_format(
      x = planning_unit_solution_format(
       x = a$problems[[1]],
       status = lapply(
@@ -478,6 +479,14 @@ solve.MultiConservationProblem <- function(a, b, ...,
     ),
     raw_solution = sol
   )
+  # if needed, add attributes from multi-objective approach
+  if (!is.null(sol_attr)) {
+    for (i in seq_along(sol_attr)) {
+      attr(out, names(sol_attr)[[i]]) <- sol_attr[[i]]
+    }
+  }
+  # return result
+  out
 }
 
 #' Solve solution format

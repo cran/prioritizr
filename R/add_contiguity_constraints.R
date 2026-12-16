@@ -259,7 +259,7 @@ methods::setMethod("add_contiguity_constraints",
         all_binary(data),
         ncol(data) == nrow(data),
         number_of_total_units(x) == ncol(data),
-        Matrix::isSymmetric(data)
+        is_symmetric_matrix(data)
       )
     } else {
       # check that planning unit data is spatially referenced
@@ -280,8 +280,7 @@ methods::setMethod("add_contiguity_constraints",
     # convert zones to matrix
     zones <- as.matrix(zones)
     assert(
-      is.matrix(zones),
-      isSymmetric(zones),
+      is_symmetric_matrix(zones),
       ncol(zones) == number_of_zones(x),
       is_numeric_values(zones),
       all_finite(zones),
@@ -361,13 +360,19 @@ methods::setMethod("add_contiguity_constraints",
       is.data.frame(data),
       assertthat::has_name(data, "id1"),
       assertthat::has_name(data, "id2"),
-      assertthat::has_name(data, "boundary"),
+      assertthat::has_name(data, "boundary")
+    )
+    assert(
       !assertthat::has_name(data, "zone1"),
-      !assertthat::has_name(data, "zone2")
+      !assertthat::has_name(data, "zone2"),
+      msg = paste(
+        "{.arg data} as {.cls data.frame} format does not support",
+        "{.col zone1} or {.col zone2} columns."
+      )
     )
     # add constraints
     add_contiguity_constraints(
-      x, zones, marxan_connectivity_data_to_matrix(x, data, TRUE)
+      x, zones, internal_marxan_connectivity_data_to_matrix(x, data, TRUE)
     )
   }
 )
